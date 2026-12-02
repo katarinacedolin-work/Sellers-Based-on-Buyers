@@ -862,7 +862,6 @@ function housingView() {
   if (building) return apartmentDetail(building);
   return `<div class="browse-header"><div><div class="eyebrow">Near SDSU</div><h1>Housing & subleases</h1></div><button class="primary-button" data-action="toggle-housing-form">${state.housingFormOpen ? "Close" : "Post a place"} ${state.housingFormOpen ? "" : icon("plus")}</button></div>
     ${state.housingFormOpen ? housingPostForm() : ""}
-    ${realEstateAgentSection()}
     ${apartmentSection()}
     <section class="section section-home-shelf"><div class="section-header section-header-shelf"><h2>Posted by students</h2></div><div class="board-grid">${homes.map((home) => contentBoardCard(home, "open-housing")).join("")}</div></section>`;
 }

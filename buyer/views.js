@@ -194,7 +194,6 @@ function homeView() {
   const popular = shelf.filter((listing) => listing.kind !== "ticket").sort((a, b) => b.reviews + b.completed - (a.reviews + a.completed)).slice(0, 8);
   const booked = [...new Set(data.orders.map((order) => order.listingId))].map(getListing).filter(Boolean);
   const bookAgain = [...booked, ...shelf.filter((listing) => listing.kind === "service" && !booked.includes(listing))].slice(0, 8);
-  const featuredStores = [...data.stores].sort((a, b) => b.followers - a.followers).slice(0, 8);
   const shown = new Set([...popular, ...bookAgain]);
   const recommended = [...shelf.filter((listing) => !shown.has(listing)), ...shelf.filter((listing) => shown.has(listing))].slice(0, 9);
   return `${campusScheduleHero()}
@@ -205,9 +204,6 @@ function homeView() {
   </section>
 
   ${listingScrollSection("Popular on campus", popular, { view: "search", label: "See all" })}
-  ${storeScrollSection("Campus stores", featuredStores, { view: "stores", label: "All stores" })}
-  ${listingScrollSection("Book again", bookAgain, { view: "you", label: "View bookings" })}
-
   <section class="section section-home-shelf"><div class="section-header section-header-shelf"><h2>Recommended</h2><button class="text-button" data-view="search">Browse more ${icon("arrow")}</button></div><div class="listing-grid listing-grid-recommended">${recommended.map(listingCard).join("")}</div></section>
 
   <section class="section sell-hero"><div class="eyebrow">For student sellers</div><h2>Turn what you know into what you earn.</h2><button class="primary-button" data-view="sell">Start selling ${icon("arrow")}</button></section>`;
